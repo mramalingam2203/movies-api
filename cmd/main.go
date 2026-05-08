@@ -7,7 +7,7 @@ import (
 
 	"movies-api/internal/database"
 	"movies-api/internal/models"
-	"movies-api/internal/routes"
+	"movies-api/routes"
 )
 
 func main() {
