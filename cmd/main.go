@@ -5,8 +5,9 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 
-	"/home/muthu/Documents/go4/movies-api/internal/database"
-	"/home/muthu/Documents/go4/movies-api/internal/models"
+	"movies-api/internal/database"
+	"movies-api/internal/models"
+	"movies-api/internal/routes"
 )
 
 func main() {
@@ -14,8 +15,9 @@ func main() {
 
 	database.Connect()
 
-	// Auto migration
 	database.DB.AutoMigrate(&models.Movie{})
+
+	routes.MovieRoutes(app)
 
 	app.Get("/", func(c *fiber.Ctx) error {
 		return c.SendString("Movie API running")
