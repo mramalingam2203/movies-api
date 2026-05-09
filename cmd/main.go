@@ -15,8 +15,11 @@ func main() {
 
 	database.Connect()
 
-	database.DB.AutoMigrate(&models.Movie{})
-
+	database.DB.AutoMigrate(
+		&models.Language{},
+		&models.Genre{},
+		&models.Movie{},
+	)
 	routes.MovieRoutes(app)
 
 	app.Get("/", func(c *fiber.Ctx) error {

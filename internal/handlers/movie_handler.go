@@ -12,7 +12,9 @@ import (
 func GetMovies(c *fiber.Ctx) error {
 	var movies []models.Movie
 
-	database.DB.Find(&movies)
+	database.DB.Preload("Language").
+		Preload("Genres").
+		Find(&movies)
 
 	return c.JSON(movies)
 }
@@ -22,7 +24,9 @@ func GetMovie(c *fiber.Ctx) error {
 
 	var movie models.Movie
 
-	result := database.DB.First(&movie, id)
+	database.DB.Preload("Language").
+		Preload("Genres").
+		First(&movie, id)
 
 	if result.Error != nil {
 		return c.Status(404).JSON(fiber.Map{
